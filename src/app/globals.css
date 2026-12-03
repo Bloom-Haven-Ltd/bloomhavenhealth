@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Bloom Haven Health — stylesheet entry point
+   Order matters: Tailwind core → design tokens (@theme) → utilities (@utility).
+   Raw values belong in src/styles/tokens.css. Never add one-off colors,
+   radii or shadows here; extend the token file instead.
+   Docs: DESIGN_SYSTEM.md
+   ========================================================================== */
+
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/utilities.css";
