@@ -193,7 +193,7 @@ export default function PrivacyPage() {
                 tell us on the contact form — that is a real signal this page needs to say more.
               </p>
             </Alert>*/}
-          </div>
+           </div>
         </div>
       </section>
 

@@ -32,9 +32,9 @@ export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "linkedin" | 
  * publishing — see the Phase 2 report, section "claims flagged for review".
  */
 export const SOCIAL_LINKS: { platform: SocialPlatform; label: string; href: string }[] = [
-  { platform: "facebook", label: "Facebook", href: "https://facebook.com/bloomhealth" },
-  { platform: "instagram", label: "Instagram", href: "https://instagram.com/bloomhealth" },
-  { platform: "tiktok", label: "TikTok", href: "https://tiktok.com/@bloomhealth" },
-  { platform: "linkedin", label: "LinkedIn", href: "https://linkedin.com/company/bloomhealth" },
-  { platform: "x", label: "X (Twitter)", href: "https://x.com/bloomhealth" },
+  { platform: "facebook", label: "Facebook", href: "https://facebook.com/bloomhavenhealth" },
+  { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/bloomhavenhealthgh/" },
+  { platform: "tiktok", label: "TikTok", href: "https://tiktok.com/@bloomhavenhealth" },
+  { platform: "linkedin", label: "LinkedIn", href: "https://linkedin.com/company/bloomhavenhealth" },
+  // { platform: "x", label: "X (Twitter)", href: "https://x.com/bloomhealth" },
 ];
