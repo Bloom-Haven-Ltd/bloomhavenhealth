@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { SITE_URL } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 /**
  * Typography — two families, both loaded by next/font (no external requests
@@ -73,6 +74,7 @@ export default function RootLayout({
             <Footer />
           </div>
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
