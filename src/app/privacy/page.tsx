@@ -192,7 +192,7 @@ export default function PrivacyPage() {
                 data-protection notice. If part of it matters to you and we have not answered it,
                 tell us on the contact form — that is a real signal this page needs to say more.
               </p>
-            </Alert>
+            </Alert>*/}
            </div>
         </div>
       </section>
