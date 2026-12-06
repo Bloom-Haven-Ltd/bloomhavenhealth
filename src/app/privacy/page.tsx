@@ -181,7 +181,7 @@ export default function PrivacyPage() {
               what happens to the information you type into our forms. Every statement here is
               checked against the code that handles it.
             </p>
-            <Alert
+            {/*<Alert
               tone="info"
               title="Written by engineering, not yet reviewed by a lawyer"
               className="max-w-[var(--container-prose)]"
