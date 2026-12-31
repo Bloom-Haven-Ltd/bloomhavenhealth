@@ -9,68 +9,18 @@ import { ResourcesPreview } from "@/components/sections/ResourcesPreview";
 import { PrivacySection } from "@/components/sections/PrivacySection";
 import { HomepageFAQ } from "@/components/sections/HomepageFAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { SITE_URL } from "@/lib/site";
+import { OrganizationSchema, WebsiteSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { DEFAULT_DESCRIPTION, DEFAULT_KEYWORDS, DEFAULT_TITLE } from "@/lib/seo/config";
 
 /* ──────────────────────────────────────────────────────────── SEO */
 
-export const metadata: Metadata = {
-  title: "Bloom Haven Health — Private, Judgment-Free Healthcare for Young Adults",
-  description:
-    "Access trusted sexual health, mental wellness, pharmacy and telehealth support designed for young adults. Private, professional, human.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Bloom Haven Health",
-    description:
-      "Healthcare that understands you. Private, accessible, judgment-free support for young adults.",
-    url: SITE_URL,
-    siteName: "Bloom Haven Health",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Bloom Haven Health — Healthcare for Young Adults",
-      },
-    ],
-    locale: "en",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Bloom Haven Health",
-    description:
-      "Private, accessible, judgment-free healthcare support for young adults.",
-  },
-};
-
-/* ───────────────────────────────────────────────── Structured data */
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Bloom Haven Health",
-  url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
-  description:
-    "Private, judgment-free digital healthcare platform for young adults.",
-  sameAs: [
-    "https://facebook.com/bloomhealth",
-    "https://instagram.com/bloomhealth",
-    "https://linkedin.com/company/bloomhealth",
-  ],
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Bloom Haven Health",
-  url: SITE_URL,
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${SITE_URL}/resources?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+  keywords: DEFAULT_KEYWORDS,
+});
 
 /* ─────────────────────────────────────────────────────── Page */
 
@@ -78,14 +28,8 @@ export default function Home() {
   return (
     <>
       {/* Structured data (JSON-LD) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
+      <OrganizationSchema />
+      <WebsiteSchema />
 
       {/* 02 — Hero */}
       <Hero />

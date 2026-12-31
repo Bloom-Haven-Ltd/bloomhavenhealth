@@ -36,7 +36,9 @@ import {
 } from "@/content/resources";
 import { getServiceBySlug } from "@/content/services";
 import { formatDate } from "@/lib/utils";
-import { SITE_URL } from "@/lib/site";
+import { ArticleSchema, BreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { canonicalUrl } from "@/lib/seo/canonical";
 import { HiArrowRight, HiClock, HiCalendarDays } from "react-icons/hi2";
 
 /* ──────────────────────────────────────────────────────────── SSG */
@@ -62,32 +64,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  return {
+  return buildPageMetadata({
     title: resource.seo.title,
     description: resource.seo.description,
-    alternates: { canonical: `/resources/${resource.slug}` },
-    openGraph: {
-      title: resource.seo.title,
-      description: resource.seo.description,
-      url: `${SITE_URL}/resources/${resource.slug}`,
-      type: "article",
-      publishedTime: resource.publishedAt,
-      modifiedTime: resource.updatedAt,
-      tags: resource.tags,
-      ...(resource.image && resource.imageAlt
-        ? {
-            images: [
-              {
-                url: resource.image,
-                width: 1200,
-                height: 630,
-                alt: resource.imageAlt,
-              },
-            ],
-          }
-        : {}),
-    },
-  };
+    path: `/resources/${resource.slug}`,
+    type: "article",
+    publishedTime: resource.publishedAt,
+    modifiedTime: resource.updatedAt,
+    tags: resource.tags,
+    keywords: resource.tags,
+    ...(resource.image && resource.imageAlt
+      ? {
+          image: {
+            url: resource.image,
+            width: 1200,
+            height: 630,
+            alt: resource.imageAlt,
+          },
+        }
+      : {}),
+  });
 }
 
 /* ──────────────────────────────────────────────────────────── Page */
@@ -110,57 +106,16 @@ export default async function ResourceDetailPage({ params }: PageProps) {
   const headings = getHeadings(resource.content);
   const showToc = headings.length >= 3;
 
-  /* Article schema — Organization authorship is honest when no approved person
-     exists; no Person node is invented. */
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: resource.title,
-    description: resource.seo.description,
-    author: resource.author
-      ? { "@type": "Person", name: resource.author.name, jobTitle: resource.author.role }
-      : { "@type": "Organization", name: "Bloom Haven Health", url: SITE_URL },
-    publisher: {
-      "@type": "Organization",
-      name: "Bloom Haven Health",
-      url: SITE_URL,
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/resources/${resource.slug}`,
-    },
-    ...(resource.publishedAt ? { datePublished: resource.publishedAt } : {}),
-    ...(resource.updatedAt ? { dateModified: resource.updatedAt } : {}),
-    ...(resource.image ? { image: `${SITE_URL}${resource.image}` } : {}),
-    keywords: resource.tags.join(", "),
-    articleSection: category?.label ?? resource.category,
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Resources", item: `${SITE_URL}/resources` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: resource.title,
-        item: `${SITE_URL}/resources/${resource.slug}`,
-      },
-    ],
-  };
-
   return (
     <div>
       <ResourceViewBeacon resourceSlug={resource.slug} category={resource.category} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      <ArticleSchema resource={resource} section={category?.label ?? resource.category} />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Resources", path: "/resources" },
+          { name: resource.title, path: `/resources/${resource.slug}` },
+        ]}
       />
 
       {/* ─── Article header ─── */}
@@ -318,7 +273,7 @@ export default async function ResourceDetailPage({ params }: PageProps) {
             <ShareControls
               title={resource.title}
               resourceSlug={resource.slug}
-              url={`${SITE_URL}/resources/${resource.slug}`}
+              url={canonicalUrl(`/resources/${resource.slug}`)}
             />
           </div>
         </div>

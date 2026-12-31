@@ -39,24 +39,19 @@ import { Alert } from "@/components/ui/Alert";
 import { AppLink } from "@/components/ui/Link";
 import { TrackedLink } from "@/components/services/TrackedLink";
 import { DATA_COLLECTED } from "@/content/contact";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 /* ──────────────────────────────────────────────────────────── SEO */
 
 const CANONICAL = "/privacy";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy | Bloom Haven Health",
   description:
     "What this website collects when you send us a message, what it never asks for, who can read it, and how to ask for its removal.",
-  alternates: { canonical: CANONICAL },
-  openGraph: {
-    title: "Privacy | Bloom Haven Health",
-    description:
-      "The contact form keeps your name, your message and the address to reply to. No IP address, no device details, no health records — and here is what that does and does not mean.",
-    url: `${SITE_URL}${CANONICAL}`,
-  },
-};
+  path: CANONICAL,
+});
 
 /* ──────────────────────────────────────────────────── Page content */
 
@@ -146,22 +141,10 @@ const SECTIONS: PrivacySection[] = [
   },
 ];
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Privacy", item: `${SITE_URL}${CANONICAL}` },
-  ],
-};
-
 export default function PrivacyPage() {
   return (
     <div className="overflow-hidden">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Privacy", path: CANONICAL }]} />
 
       {/* 01 — What this page is, and what it is not */}
       <section className="section surface-brand" aria-labelledby="privacy-heading">

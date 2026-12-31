@@ -10,28 +10,33 @@ import { Button } from "@/components/ui/Button";
 import { HiArrowRight, HiShieldCheck, HiLockClosed } from "react-icons/hi2";
 import { SERVICES } from "@/content/services";
 import { SERVICE_THEME, CATEGORY_TINT, CATEGORY_ICON } from "@/components/services/theme";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 /* ──────────────────────────────────────────────────────────── SEO */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Healthcare Services | Bloom Haven Health",
   description:
     "Explore Bloom Haven Health's services: sexual health, mental wellness, telehealth, pharmacy and laboratory support — designed for young adults.",
-  alternates: { canonical: "/services" },
-  openGraph: {
-    title: "Healthcare Services | Bloom Haven Health",
-    description:
-      "Private, accessible healthcare services for young adults. Explore what Bloom offers.",
-    url: `${SITE_URL}/services`,
-  },
-};
+  path: "/services",
+  keywords: [
+    "online healthcare consultations Ghana",
+    "sexual health services",
+    "mental health support Ghana",
+    "telehealth Ghana",
+    "pharmacy support",
+    "laboratory tests",
+  ],
+});
 
 /* ──────────────────────────────────────────────────────────── Page */
 
 export default function ServicesPage() {
   return (
     <div className="overflow-hidden">
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]} />
+
       {/* Page Header */}
       <section className="bg-background-muted py-section">
         <div className="container-page text-center">
@@ -59,7 +64,7 @@ export default function ServicesPage() {
               const Icon = CATEGORY_ICON[service.category];
 
               return (
-                <li key={service.slug}>
+                <li key={service.slug} id={service.slug} className="scroll-mt-24">
                   <Link
                     href={`/services/${service.slug}`}
                     className="group flex h-full flex-col rounded-xl border border-ink-100 bg-surface p-card transition-shadow hover:shadow-card"

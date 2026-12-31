@@ -18,7 +18,8 @@ import { getResourceBySlug } from "@/content/resources";
 import { ResourceCard } from "@/components/resources/ResourceCard";
 import { toArticleData } from "@/components/resources/resource-data";
 import { SERVICE_THEME, CATEGORY_TINT, CATEGORY_ICON, CATEGORY_LABEL } from "@/components/services/theme";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema, FaqSchema, ServiceSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 /* ──────────────────────────────────────────────────────────── SSG */
 
@@ -37,17 +38,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const service = getServiceBySlug(slug);
   if (!service) return { title: "Service Not Found | Bloom Haven Health" };
 
-  return {
+  return buildPageMetadata({
     title: service.seo.title,
     description: service.seo.description,
-    alternates: { canonical: `/services/${service.slug}` },
-    openGraph: {
-      title: service.seo.title,
-      description: service.seo.description,
-      url: `${SITE_URL}/services/${service.slug}`,
-      images: [{ url: service.image, width: 1200, height: 630, alt: service.imageAlt }],
+    path: `/services/${service.slug}`,
+    image: {
+      url: service.image,
+      width: 1200,
+      height: 630,
+      alt: service.imageAlt,
     },
-  };
+  });
 }
 
 /* ──────────────────────────────────────────────────────────── Page */
@@ -64,36 +65,18 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const theme = SERVICE_THEME[tint];
   const Icon = CATEGORY_ICON[service.category];
 
-  /* Structured data: BreadcrumbList + FAQPage */
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
-      { "@type": "ListItem", position: 3, name: service.name, item: `${SITE_URL}/services/${service.slug}` },
-    ],
-  };
-
-  const faqSchema = service.faqs.length > 0
-    ? {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: service.faqs.map((f) => ({
-          "@type": "Question",
-          name: f.question,
-          acceptedAnswer: { "@type": "Answer", text: f.answer },
-        })),
-      }
-    : null;
-
   return (
     <div className="overflow-hidden">
-      {/* JSON-LD */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      {faqSchema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      )}
+      {/* JSON-LD: Service + BreadcrumbList + FAQPage */}
+      <ServiceSchema service={service} />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: service.name, path: `/services/${service.slug}` },
+        ]}
+      />
+      {service.faqs.length > 0 && <FaqSchema items={service.faqs} />}
 
       {/* ─── Service Hero ─── */}
       <section className="bg-background-muted py-section">

@@ -31,62 +31,27 @@ import { AppCTA } from "@/components/app/AppCTA";
 import { AppPageViewBeacon } from "@/components/app/AppPageViewBeacon";
 import { APP_PAGE_PATH, getAppFaqItems } from "@/content/apps";
 import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema, FaqSchema, WebPageSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 
 /* ──────────────────────────────────────────────────────────── SEO */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Get the Bloom Apps | Patient & Partner",
   description:
     "See what the Bloom Haven patient app and the Bloom Partner app actually do, which platforms they are on, and how to reach us if they are not on your phone yet.",
-  alternates: { canonical: APP_PAGE_PATH },
-  openGraph: {
-    title: "Get the Bloom Apps | Patient & Partner",
-    description:
-      "Two apps, two jobs: Bloom Haven for your care, Bloom Partner for your practice. Real capabilities, real availability, no guesswork.",
-    url: `${SITE_URL}${APP_PAGE_PATH}`,
-  },
-};
+  path: APP_PAGE_PATH,
+  keywords: ["Bloom Haven app", "Bloom Partner app", "health app Ghana", "telehealth app"],
+});
 
 /* ───────────────────────────────────────────────── Structured data */
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Get the app",
-      item: `${SITE_URL}${APP_PAGE_PATH}`,
-    },
-  ],
-};
-
-const webPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Get the Bloom apps",
-  url: `${SITE_URL}${APP_PAGE_PATH}`,
-  description:
-    "What the Bloom Haven patient app and the Bloom Partner app do, and which stores they are on.",
-  isPartOf: { "@type": "WebSite", name: "Bloom Haven Health", url: SITE_URL },
-};
 
 /**
  * Built from the same `getAppFaqItems()` call the visible accordion uses, so the
  * markup and the page can never disagree.
  */
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: getAppFaqItems().map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: { "@type": "Answer", text: item.answer },
-  })),
-};
+const appFaqItems = getAppFaqItems();
 
 /* ──────────────────────────────────────────────────────────── Page */
 
@@ -95,18 +60,18 @@ export default function GetTheAppPage() {
     <div className="overflow-hidden">
       <AppPageViewBeacon />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Get the app", path: APP_PAGE_PATH },
+        ]}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      <WebPageSchema
+        name="Get the Bloom apps"
+        description="What the Bloom Haven patient app and the Bloom Partner app do, and which stores they are on."
+        path={APP_PAGE_PATH}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <FaqSchema items={appFaqItems} />
 
       {/* 01 — App hero: the two-product distinction, and the route into the page */}
       <AppHero />

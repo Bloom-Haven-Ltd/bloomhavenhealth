@@ -29,22 +29,22 @@ import {
   type ResourceCategoryKey,
 } from "@/content/resources";
 import { getServiceBySlug } from "@/content/services";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema, JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { HiArrowRight, HiBookOpen } from "react-icons/hi2";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Myths vs Facts | Bloom Haven Health",
   description:
     "Common health claims, checked — contraception, STIs and mental-health support explained without overstating the evidence.",
-  alternates: { canonical: "/myths-vs-facts" },
-  openGraph: {
-    title: "Myths vs Facts | Bloom Haven Health",
-    description:
-      "Clear answers to things people are often told about their health — with the uncertainty labelled.",
-    url: `${SITE_URL}/myths-vs-facts`,
-    type: "website",
-  },
-};
+  path: "/myths-vs-facts",
+  keywords: [
+    "sexual health myths",
+    "sexual health education Ghana",
+    "mental health facts",
+    "reproductive health education",
+  ],
+});
 
 /* Topic order follows the taxonomy, not the array order, so the page reads
    topically and stays stable when pairs are added. */
@@ -69,29 +69,14 @@ export default function MythsVsFactsPage() {
     })),
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Myths vs Facts",
-        item: `${SITE_URL}/myths-vs-facts`,
-      },
-    ],
-  };
-
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      <JsonLd data={itemListSchema} />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Myths vs Facts", path: "/myths-vs-facts" },
+        ]}
       />
 
       {/* ─── Hero ─── */}

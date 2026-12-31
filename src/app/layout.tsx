@@ -4,7 +4,8 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/providers/MotionProvider";
-import { SITE_URL } from "@/lib/site";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { buildRootMetadata } from "@/lib/seo/metadata";
 import { Analytics } from "@vercel/analytics/next";
 
 /**
@@ -28,25 +29,7 @@ const body = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: "Bloom Haven | Safe Sexual & Mental Health Space",
-  description: "A digital platform focused on sexual and mental health for young adults. Private, compassionate, and stigma-free care.",
-  keywords: "sexual health, reproductive health, mental wellness, young adults, digital health, compassionate care",
-  applicationName: "Bloom Haven Health",
-  openGraph: {
-    title: "Bloom Haven",
-    description: "Your health journey, your way. Stigma-free support for young adults.",
-    type: "website",
-    url: SITE_URL,
-    siteName: "Bloom Haven",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Bloom Haven",
-    description: "Digital health platform for young adults.",
-  },
-};
+export const metadata: Metadata = buildRootMetadata();
 
 export const viewport: Viewport = {
   themeColor: "#008080",
@@ -75,6 +58,7 @@ export default function RootLayout({
           </div>
         </MotionProvider>
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

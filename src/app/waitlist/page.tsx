@@ -20,41 +20,21 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WaitlistForm } from "@/components/forms/WaitlistForm";
 import { WaitlistPageBeacon } from "@/components/waitlist/WaitlistPageBeacon";
 import { WAITLIST_COPY } from "@/content/waitlist";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { HiArrowRight } from "react-icons/hi2";
 
 /* ──────────────────────────────────────────────────────────── SEO */
 
 const CANONICAL = "/waitlist";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Join the Waitlist | Bloom Haven Health",
   description:
     "Be emailed when the Bloom Haven patient app and the Bloom Partner app reach the App Store and Google Play. Name, email and nothing else about you — there is nowhere on this form to write a health detail.",
-  alternates: { canonical: CANONICAL },
-  openGraph: {
-    title: "Join the Bloom Haven waitlist",
-    description:
-      "The apps are finishing their path to the stores. Leave your email and we will tell you when there is something to download.",
-    url: `${SITE_URL}${CANONICAL}`,
-  },
-};
-
-/* ───────────────────────────────────────────────── Structured data */
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Waitlist",
-      item: `${SITE_URL}${CANONICAL}`,
-    },
-  ],
-};
+  path: CANONICAL,
+  keywords: ["Bloom Haven app waitlist", "Bloom Haven app release", "health app Ghana"],
+});
 
 /* ─────────────────────────────────────────────────── Transparency */
 
@@ -77,10 +57,7 @@ export default function WaitlistPage() {
     <div className="overflow-hidden">
       <WaitlistPageBeacon />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Waitlist", path: CANONICAL }]} />
 
       {/* 01 — Promise + form, deliberately in one screen. A waitlist page that
           makes people scroll for the field is a landing page; this one is a
