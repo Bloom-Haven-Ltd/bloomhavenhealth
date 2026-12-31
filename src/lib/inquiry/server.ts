@@ -48,8 +48,9 @@ const INGEST_TOKEN = process.env.BLOOM_INQUIRY_INGEST_TOKEN ?? "";
 /** Upper bound on the JSON we are willing to read. The backend's own cap. */
 export const MAX_BODY_BYTES = 16 * 1024;
 
-/** How long to wait for the backend before telling the visitor it did not land. */
-const BACKEND_TIMEOUT_MS = 8_000;
+/** How long to wait for the backend before telling the visitor it did not land.
+ *  60s accommodates Render cold-starts (~50s) within Vercel Fluid Compute's 5m cap. */
+const BACKEND_TIMEOUT_MS = 60_000;
 
 /* ══════════════════════════════════════════════ Per-instance throttle */
 
