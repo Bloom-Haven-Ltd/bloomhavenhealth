@@ -34,63 +34,24 @@ import {
   NETWORK_ROLES,
   FOUNDERS,
 } from "@/content/about";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema, OrganizationSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 /* ──────────────────────────────────────────────────────────── SEO */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: `About ${BRAND_NAME} | Our Mission, Values & Approach`,
   description:
     "Learn who Bloom Haven Health is, why we exist, what we believe, and how we approach respectful, privacy-conscious healthcare for young adults.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: `About ${BRAND_NAME}`,
-    description:
-      "Healthcare that puts people first — our story, mission, values, and approach to respectful, private care.",
-    url: `${SITE_URL}/about`,
-    siteName: BRAND_NAME,
-    type: "profile",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `About ${BRAND_NAME}`,
-    description:
-      "Who we are, why we exist, and how we approach healthcare — in plain terms.",
-  },
-};
-
-/* ───────────────────────────────────────────────── Structured data */
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/about` },
+  path: "/about",
+  type: "profile",
+  keywords: [
+    "About Bloom Haven Health",
+    "digital healthcare Ghana",
+    "judgment-free healthcare",
+    "privacy-conscious healthcare",
   ],
-};
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: BRAND_NAME,
-  url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
-  description:
-    "Privacy-conscious digital healthcare platform helping young adults access respectful, judgment-free care.",
-  foundingDate: "2024",
-  founder: FOUNDERS.map((f) => ({
-    "@type": "Person",
-    name: f.name,
-    jobTitle: f.role,
-    sameAs: [f.linkedin],
-  })),
-  sameAs: [
-    "https://facebook.com/bloomhealth",
-    "https://instagram.com/bloomhealth",
-    "https://linkedin.com/company/bloomhealth",
-  ],
-};
+});
 
 /* ───────────────────────────────────────────────── Icon lookup */
 
@@ -106,14 +67,8 @@ const NETWORK_ICON: Record<string, typeof HiHeart> = {
 export default function AboutPage() {
   return (
     <div className="overflow-hidden">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} />
+      <OrganizationSchema />
 
       {/* ─── Hero */}
       <section className="bg-background-muted py-section" aria-labelledby="about-heading">

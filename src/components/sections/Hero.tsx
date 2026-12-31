@@ -42,7 +42,7 @@ export const Hero = () => {
           className="font-display text-display font-bold leading-[1.05] tracking-[-0.02em]"
         >
           <span className="text-text-brand">Your safe space for sexual & mental</span>{" "}
-          <span className="text-text-primary">wellbeing.</span>
+          <span className="text-secondary">wellbeing.</span>
         </motion.h1>
 
         {/* Supporting description */}

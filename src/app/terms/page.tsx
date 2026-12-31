@@ -13,24 +13,19 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Card } from "@/components/ui/Card";
 import { Alert } from "@/components/ui/Alert";
 import { AppLink } from "@/components/ui/Link";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 /* ──────────────────────────────────────────────────────────── SEO */
 
 const CANONICAL = "/terms";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service | Bloom Haven Health",
   description:
     "The terms and conditions governing your use of Bloom Haven Health's patient app, partner app, public website, and connected services.",
-  alternates: { canonical: CANONICAL },
-  openGraph: {
-    title: "Terms of Service | Bloom Haven Health",
-    description:
-      "Read the legally binding Terms of Service for Bloom Haven Health — covering telemedicine consultations, pharmacy orders, payments, provider obligations, and your rights under Ghanaian law.",
-    url: `${SITE_URL}${CANONICAL}`,
-  },
-};
+  path: CANONICAL,
+});
 
 /* ──────────────────────────────────────────────────── Page content */
 
@@ -249,21 +244,11 @@ const SECTIONS: TermsSection[] = [
   },
 ];
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Terms of Service", item: `${SITE_URL}${CANONICAL}` },
-  ],
-};
-
 export default function TermsPage() {
   return (
     <div className="overflow-hidden">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      <BreadcrumbSchema
+        items={[{ name: "Home", path: "/" }, { name: "Terms of Service", path: CANONICAL }]}
       />
 
       {/* 01 — Header */}

@@ -36,22 +36,22 @@ import {
   getPublishedResources,
 } from "@/content/resources";
 import { getServiceBySlug } from "@/content/services";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { HiArrowRight, HiCheck, HiSparkles } from "react-icons/hi2";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Health Resources | Bloom Haven Health",
   description:
     "Clear, judgement-free health education on mental health, sexual and reproductive health, and everyday wellbeing — written for young adults, with the limits of educational content stated plainly.",
-  alternates: { canonical: "/resources" },
-  openGraph: {
-    title: "Health Resources | Bloom Haven Health",
-    description:
-      "Browse Bloom's health education library by topic, or search for something specific.",
-    url: "/resources",
-    type: "website",
-  },
-};
+  path: "/resources",
+  keywords: [
+    "sexual health education Ghana",
+    "reproductive health education",
+    "mental health support Ghana",
+    "health resources for young adults",
+  ],
+});
 
 /* Facts we can genuinely stand behind — no review credentials implied. */
 const CONTENT_PRINCIPLES = [
@@ -70,21 +70,9 @@ export default function ResourcesPage() {
   const counts = getCategoryCounts();
   const topicsWithContent = RESOURCE_CATEGORIES.filter((category) => counts[category.key] > 0);
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Resources", item: `${SITE_URL}/resources` },
-    ],
-  };
-
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Resources", path: "/resources" }]} />
 
       {/* ─── Hero ─── */}
       <section className="section surface-muted">

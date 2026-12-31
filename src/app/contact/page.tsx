@@ -42,45 +42,20 @@ import {
   PARTNER_INQUIRY_PATH,
   RESPONSE_EXPECTATION,
 } from "@/content/contact";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema, WebPageSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 /* ──────────────────────────────────────────────────────────── SEO */
 
 const CANONICAL = "/contact";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact Bloom Haven Health",
   description:
     "Send Bloom Haven Health a message about our services, the apps, feedback or a partnership. A person on the team reads what you send. Urgent danger is not what this form is for — the page says where to take that.",
-  alternates: { canonical: CANONICAL },
-  openGraph: {
-    title: "Contact Bloom Haven Health",
-    description:
-      "Questions about Bloom Haven, the apps, or working with us? This is the channel that reaches the team.",
-    url: `${SITE_URL}${CANONICAL}`,
-  },
-};
-
-/* ───────────────────────────────────────────────── Structured data */
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Contact", item: `${SITE_URL}${CANONICAL}` },
-  ],
-};
-
-const webPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Contact Bloom Haven Health",
-  url: `${SITE_URL}${CANONICAL}`,
-  description:
-    "How to send a message to the Bloom Haven Health team, and where to go if you need help right now.",
-  isPartOf: { "@type": "WebSite", name: "Bloom Haven Health", url: SITE_URL },
-};
+  path: CANONICAL,
+  keywords: ["contact Bloom Haven Health", "Bloom Haven support", "partnership enquiry"],
+});
 
 /* ──────────────────────────────────────────────────── Page content */
 
@@ -118,13 +93,11 @@ export default function ContactPage() {
     <div className="overflow-hidden">
       <ContactPageBeacon />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Contact", path: CANONICAL }]} />
+      <WebPageSchema
+        name="Contact Bloom Haven Health"
+        description="How to send a message to the Bloom Haven Health team, and where to go if you need help right now."
+        path={CANONICAL}
       />
 
       {/* 01 — Hero */}

@@ -19,7 +19,7 @@
  *   04 Ask a human — the contact route, plus the app route (§60, §62)
  *
  * Structured data: `FAQPage` is generated from the same `FAQ_ITEMS` array the
- * page renders, via `getFaqJsonLd()`, so a search engine can never be told an
+ * page renders, via `FaqSchema`, so a search engine can never be told an
  * answer the page does not show (§41–§43). `source` — the evidence field that
  * governs this content — stays on the server and is never serialized to the
  * browser.
@@ -34,40 +34,23 @@ import {
   FAQ_ITEMS,
   FAQ_PAGE_PATH,
   getFaqCategoryCounts,
-  getFaqJsonLd,
   toSearchableFaqItems,
 } from "@/content/faq";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema, FaqSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 /* ──────────────────────────────────────────────────────────── SEO */
 
 const CANONICAL = FAQ_PAGE_PATH;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Frequently Asked Questions | Bloom Haven Health",
   description:
     "Answers about Bloom Haven, the app, appointments, prescriptions, payments, privacy and working with us — each one written from what the product actually does today.",
-  alternates: { canonical: CANONICAL },
-  openGraph: {
-    title: "Frequently Asked Questions | Bloom Haven Health",
-    description:
-      "What Bloom Haven does, what the app is for, and what happens to your data — plain answers, no marketing.",
-    url: `${SITE_URL}${CANONICAL}`,
-  },
-};
+  path: CANONICAL,
+  keywords: ["Bloom Haven FAQ", "online healthcare consultations Ghana", "Bloom Haven app help"],
+});
 
-/* ───────────────────────────────────────────────── Structured data */
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "FAQ", item: `${SITE_URL}${CANONICAL}` },
-  ],
-};
-
-const faqSchema = getFaqJsonLd(SITE_URL);
 
 /* ──────────────────────────────────────────────────── Page content */
 
@@ -104,14 +87,8 @@ export default function FaqPage() {
 
   return (
     <div className="overflow-hidden">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "FAQ", path: CANONICAL }]} />
+      <FaqSchema items={FAQ_ITEMS} />
 
       {/* 01 — Hero */}
       <section className="section surface-brand" aria-labelledby="faq-heading">

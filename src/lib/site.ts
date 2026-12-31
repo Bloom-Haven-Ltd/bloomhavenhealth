@@ -5,7 +5,12 @@
  * API keys, tokens, or backend endpoints in this module.
  */
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://bloomhealth.com";
+/**
+ * Canonical production origin. Preferred form: HTTPS, non-www apex domain.
+ * Trailing slashes are stripped so every `${SITE_URL}/path` stays single-slashed.
+ * See src/lib/seo/config.ts for the full SEO configuration.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://bloomhavenhealth.com").replace(/\/+$/, "");
 
 /**
  * App store listings do NOT live here. They live in `@/content/apps`, which is

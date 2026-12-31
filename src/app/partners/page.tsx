@@ -44,45 +44,25 @@ import {
   PARTNER_INQUIRY_ANCHOR,
 } from "@/content/partnership";
 import { DATA_COLLECTED } from "@/content/contact";
-import { SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema, WebPageSchema } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 /* ──────────────────────────────────────────────────────────── SEO */
 
 const CANONICAL = "/partners";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Partner With Bloom Haven Health",
   description:
     "Work with Bloom Haven Health as a clinic, hospital, pharmacy, laboratory, therapy practice, school, employer or community organisation. Send the partnership enquiry — a person on the team reads it.",
-  alternates: { canonical: CANONICAL },
-  openGraph: {
-    title: "Partner With Bloom Haven Health",
-    description:
-      "Providers, institutions and organisations: what working with Bloom Haven looks like, and how to start the conversation.",
-    url: `${SITE_URL}${CANONICAL}`,
-  },
-};
-
-/* ───────────────────────────────────────────────── Structured data */
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Partners", item: `${SITE_URL}${CANONICAL}` },
+  path: CANONICAL,
+  keywords: [
+    "partner with Bloom Haven Health",
+    "digital healthcare Ghana",
+    "healthcare partnership Ghana",
+    "pharmacy partner Ghana",
   ],
-};
-
-const webPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Partner With Bloom Haven Health",
-  url: `${SITE_URL}${CANONICAL}`,
-  description:
-    "How clinics, pharmacies, laboratories, institutions and organisations start a conversation with Bloom Haven Health.",
-  isPartOf: { "@type": "WebSite", name: "Bloom Haven Health", url: SITE_URL },
-};
+});
 
 /* ──────────────────────────────────────────────────── Page content */
 
@@ -118,13 +98,11 @@ function organizationTypeLabels(values: readonly string[]) {
 export default function PartnersPage() {
   return (
     <div className="overflow-hidden">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Partners", path: CANONICAL }]} />
+      <WebPageSchema
+        name="Partner With Bloom Haven Health"
+        description="How clinics, pharmacies, laboratories, institutions and organisations start a conversation with Bloom Haven Health."
+        path={CANONICAL}
       />
 
       {/* 01 — Hero */}
